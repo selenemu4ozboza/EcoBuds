@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoBuds — Marketplace Circular</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g1: #0d2b1a;
+  --g2: #1a4731;
+  --g3: #2e7d52;
+  --g4: #4caf80;
+  --g5: #a8d8be;
+  --cream: #f5f2e8;
+  --sand: #ece8d8;
+  --bark: #8a7460;
+  --text: #1a1a18;
+  --white: #fefefe;
+  --gold: #c9963a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--g1);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:60px;
+  box-shadow:0 2px 16px rgba(0,0,0,.3);
+}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--g5);letter-spacing:-1px;cursor:pointer;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:.3rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,.7);font-size:.82rem;font-weight:600;padding:.4rem .9rem;border-radius:6px;cursor:pointer;transition:background .2s,color .2s;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{background:rgba(76,175,128,.2);color:var(--g4);}
+.nav-right{display:flex;align-items:center;gap:.8rem;}
+.nav-pill{background:var(--g3);color:var(--white);font-family:'Syne',sans-serif;font-weight:700;font-size:.72rem;padding:.3rem .8rem;border-radius:99px;letter-spacing:.04em;}
+.search-bar{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:.35rem .9rem;color:var(--white);font-family:'Nunito',sans-serif;font-size:.83rem;width:180px;outline:none;}
+.search-bar::placeholder{color:rgba(255,255,255,.4);}
+
+/* HERO */
+.hero{background:var(--g1);display:grid;grid-template-columns:1fr 400px;min-height:400px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(76,175,128,.12) 0%,transparent 65%);}
+.hero-left{padding:3rem 3rem;position:relative;z-index:2;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(76,175,128,.15);color:var(--g4);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .9rem;border-radius:99px;border:1px solid rgba(76,175,128,.25);margin-bottom:1.2rem;}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.9rem,3.2vw,2.8rem);color:var(--white);line-height:1.1;margin-bottom:.7rem;}
+.hero h1 em{color:var(--g4);font-style:normal;}
+.hero-sub{color:rgba(255,255,255,.55);font-size:.9rem;line-height:1.7;max-width:400px;margin-bottom:1.8rem;}
+.hero-meta{display:flex;gap:2rem;margin-bottom:1.8rem;}
+.hero-stat .num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--g4);}
+.hero-stat .lbl{font-size:.72rem;color:rgba(255,255,255,.4);}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn-main{background:var(--g4);color:var(--g1);font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;padding:.6rem 1.3rem;border-radius:8px;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(76,175,128,.3);}
+.btn-ghost{background:transparent;color:var(--g5);font-family:'Syne',sans-serif;font-weight:600;font-size:.85rem;padding:.6rem 1.3rem;border-radius:8px;border:1.5px solid rgba(168,216,190,.25);cursor:pointer;transition:border-color .2s;}
+.btn-ghost:hover{border-color:var(--g4);}
+
+.hero-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;padding:1.5rem;}
+.main-product-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);border-radius:20px;padding:1.6rem;width:100%;max-width:300px;animation:float 5s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card-emoji{font-size:4rem;text-align:center;display:block;margin-bottom:.8rem;}
+.card-badge{display:inline-block;background:var(--g3);color:var(--white);font-size:.66rem;font-weight:700;padding:.18rem .55rem;border-radius:4px;margin-bottom:.5rem;letter-spacing:.04em;}
+.card-name{font-family:'Syne',sans-serif;font-weight:700;color:var(--white);font-size:.95rem;margin-bottom:.7rem;}
+.eco-bar-wrap{display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem;}
+.eco-bar-wrap span{font-size:.7rem;color:rgba(255,255,255,.45);}
+.eco-bar{flex:1;height:5px;background:rgba(255,255,255,.1);border-radius:3px;}
+.eco-fill{height:100%;background:var(--g4);border-radius:3px;width:78%;}
+.eco-score-val{font-size:.7rem;color:var(--g4);font-weight:700;}
+.card-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.9rem;}
+.card-tag{font-size:.66rem;background:rgba(76,175,128,.18);color:var(--g4);padding:.18rem .5rem;border-radius:99px;}
+.card-price-row{display:flex;align-items:baseline;gap:.5rem;}
+.card-price{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--gold);}
+.card-price-old{font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:line-through;}
+
+/* TABS STRIP */
+.tabs-strip{background:var(--g2);display:flex;justify-content:center;gap:0;border-bottom:1px solid rgba(255,255,255,.07);}
+.tab-btn{font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;padding:.85rem 1.4rem;border:none;background:transparent;cursor:pointer;color:rgba(255,255,255,.5);border-bottom:3px solid transparent;letter-spacing:.02em;transition:color .2s,border-color .2s;white-space:nowrap;}
+.tab-btn:hover{color:var(--g4);}
+.tab-btn.active{color:var(--g4);border-bottom-color:var(--g4);}
+
+/* PANELS */
+.panel{display:none;padding:2.5rem;max-width:1100px;margin:0 auto;}
+.panel.active{display:block;}
+.panel-header{margin-bottom:1.8rem;}
+.panel-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g3);background:rgba(46,125,82,.1);padding:.25rem .7rem;border-radius:99px;margin-bottom:.5rem;}
+.panel-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:var(--g1);margin-bottom:.3rem;}
+.panel-sub{color:var(--bark);font-size:.86rem;line-height:1.7;}
+
+/* FICHA */
+.ficha-grid{display:grid;grid-template-columns:280px 1fr;gap:2rem;align-items:start;}
+.ficha-imgs{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--sand);box-shadow:0 4px 20px rgba(0,0,0,.07);}
+.ficha-main-img{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);height:200px;display:flex;align-items:center;justify-content:center;font-size:5.5rem;}
+.ficha-thumbs{display:flex;gap:.4rem;padding:.7rem;background:var(--sand);}
+.thumb{flex:1;height:46px;border-radius:6px;border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:var(--white);cursor:pointer;transition:border-color .2s;}
+.thumb.active{border-color:var(--g3);}
+.thumb:hover{border-color:var(--g4);}
+.ficha-seller{padding:.8rem 1rem;display:flex;align-items:center;gap:.6rem;border-top:1px solid var(--sand);}
+.seller-av{width:34px;height:34px;border-radius:50%;background:var(--g2);display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:.8rem;flex-shrink:0;}
+.seller-name{font-weight:700;font-size:.82rem;color:var(--g1);}
+.seller-stars{font-size:.7rem;color:var(--bark);}
+
+.ficha-price-row{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.4rem;}
+.ficha-price{font-family:'Syne',sans-serif;font-weight:800;font-size:1.9rem;color:var(--g1);}
+.ficha-old{font-size:.95rem;color:var(--bark);text-decoration:line-through;}
+.ficha-verified{display:inline-flex;align-items:center;gap:.4rem;background:var(--g1);color:var(--g5);font-family:'Syne',sans-serif;font-weight:700;font-size:.7rem;padding:.22rem .65rem;border-radius:5px;margin-bottom:.7rem;}
+.ficha-badges{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.9rem;}
+.badge{font-size:.7rem;font-weight:600;padding:.2rem .55rem;border-radius:5px;}
+.badge-green{background:#e8f5e9;color:#1b5e20;}
+.badge-amber{background:#fff3e0;color:#e65100;}
+.badge-blue{background:#e3f2fd;color:#0d47a1;}
+.ficha-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1.25rem;color:var(--g1);margin-bottom:.5rem;}
+.ficha-desc{color:var(--bark);font-size:.85rem;line-height:1.7;margin-bottom:1rem;}
+
+.info-blocks{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1rem;}
+.info-block{background:var(--sand);border-radius:9px;padding:.8rem .9rem;border-left:3px solid var(--g3);}
+.info-block-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;color:var(--g2);margin-bottom:.25rem;}
+.info-block-text{font-size:.76rem;color:var(--bark);line-height:1.6;}
+
+.ficha-cta{display:flex;gap:.6rem;flex-wrap:wrap;}
+.btn-buy{background:var(--g3);color:var(--white);font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;padding:.6rem 1.3rem;border-radius:8px;border:none;cursor:pointer;transition:background .2s;}
+.btn-buy:hover{background:var(--g4);color:var(--g1);}
+.btn-fav{background:transparent;color:var(--g2);font-family:'Syne',sans-serif;font-weight:600;font-size:.85rem;padding:.6rem 1.3rem;border-radius:8px;border:1.5px solid var(--g3);cursor:pointer;}
+
+/* OTROS PRODUCTOS */
+.other-section{background:var(--sand);padding:1.8rem;border-radius:14px;margin-top:2rem;}
+.other-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--g1);margin-bottom:1rem;}
+.other-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;}
+.other-card{background:var(--white);border-radius:11px;overflow:hidden;border:1px solid var(--sand);cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.other-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.1);}
+.other-img{height:90px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;background:linear-gradient(135deg,#e8f5e9,#dcedc8);}
+.other-body{padding:.7rem;}
+.other-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--g1);margin-bottom:.25rem;}
+.other-price{font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;color:var(--g3);}
+.other-old{font-size:.7rem;color:var(--bark);text-decoration:line-through;}
+.other-eco{font-size:.66rem;color:var(--g3);font-weight:600;margin-top:.25rem;}
+
+/* NORMATIVA */
+.norm-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.norm-card{background:var(--white);border-radius:12px;padding:1.1rem;border:1px solid var(--sand);border-left:4px solid var(--g3);transition:transform .2s,box-shadow .2s;}
+.norm-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.07);}
+.norm-icon{font-size:1.5rem;display:block;margin-bottom:.4rem;}
+.norm-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--g1);margin-bottom:.3rem;}
+.norm-text{font-size:.8rem;color:var(--bark);line-height:1.65;}
+
+/* CICLO */
+.ciclo-steps{display:flex;flex-direction:column;gap:.9rem;}
+.ciclo-step{display:grid;grid-template-columns:42px 1fr;gap:.9rem;align-items:start;}
+.step-n{width:42px;height:42px;border-radius:50%;background:var(--g2);color:var(--g5);font-family:'Syne',sans-serif;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-body{background:var(--white);border-radius:11px;padding:.9rem 1.1rem;border:1px solid var(--sand);}
+.step-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--g2);margin-bottom:.25rem;}
+.step-desc{font-size:.8rem;color:var(--bark);line-height:1.65;}
+.step-pills{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem;}
+.step-pill{font-size:.66rem;background:rgba(46,125,82,.1);color:var(--g3);padding:.16rem .5rem;border-radius:99px;font-weight:600;}
+
+/* ECODISEÑO */
+.eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;}
+.eco-card{background:var(--white);border-radius:12px;padding:1.1rem;border:1px solid var(--sand);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.eco-card:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(0,0,0,.08);}
+.eco-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g3),var(--g4));}
+.eco-icon{font-size:1.7rem;display:block;margin-bottom:.5rem;}
+.eco-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;color:var(--g1);margin-bottom:.3rem;}
+.eco-text{font-size:.78rem;color:var(--bark);line-height:1.65;}
+
+/* IMPACTO */
+.impact-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1rem;}
+.impact-num-card{background:var(--g2);border-radius:12px;padding:1.1rem;text-align:center;}
+.impact-num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.9rem;color:var(--g4);}
+.impact-lbl{font-size:.72rem;color:rgba(255,255,255,.5);margin-top:.25rem;line-height:1.5;}
+.impact-rows{display:flex;flex-direction:column;gap:.7rem;}
+.impact-row{background:var(--white);border-radius:11px;padding:.9rem 1.1rem;border:1px solid var(--sand);display:flex;align-items:flex-start;gap:.8rem;}
+.impact-row-icon{font-size:1.5rem;flex-shrink:0;}
+.impact-row-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.83rem;color:var(--g2);margin-bottom:.2rem;}
+.impact-row-text{font-size:.78rem;color:var(--bark);line-height:1.6;}
+.ods-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;}
+.ods-badge{background:var(--g2);color:var(--g5);font-family:'Syne',sans-serif;font-weight:700;font-size:.7rem;padding:.28rem .75rem;border-radius:6px;border:1px solid rgba(76,175,128,.2);}
+
+/* ODS STRIP */
+.ods-strip{background:var(--g2);padding:1.1rem 2rem;display:flex;justify-content:center;align-items:center;gap:1.2rem;flex-wrap:wrap;}
+.ods-chip{background:rgba(255,255,255,.1);color:var(--white);font-family:'Syne',sans-serif;font-weight:700;font-size:.7rem;padding:.3rem .8rem;border-radius:6px;border:1px solid rgba(255,255,255,.12);}
+
+footer{background:var(--g1);color:rgba(255,255,255,.4);text-align:center;padding:1.3rem;font-size:.76rem;line-height:1.7;}
+footer strong{color:var(--g4);}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .ficha-grid{grid-template-columns:1fr;}
+  .norm-grid,.eco-grid{grid-template-columns:1fr;}
+  .impact-nums{grid-template-columns:1fr 1fr;}
+  .other-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .search-bar{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🌿 Eco<span>Buds</span></div>
+  <ul class="nav-links">
+    <li><a onclick="showTab('ficha')" id="nl-ficha" class="active">Ficha del Producto</a></li>
+    <li><a onclick="showTab('normativa')" id="nl-normativa">Normativa</a></li>
+    <li><a onclick="showTab('ciclo')" id="nl-ciclo">Ciclo de Vida</a></li>
+    <li><a onclick="showTab('eco')" id="nl-eco">Ecodiseño</a></li>
+    <li><a onclick="showTab('impacto')" id="nl-impacto">Impacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <input class="search-bar" placeholder="🔍  Buscar productos…">
+    <span class="nav-pill">♻ Circular</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">♻ Marketplace de Economía Circular</div>
+    <h1>Tecnología que<br><em>vuelve a vivir</em></h1>
+    <p class="hero-sub">Compra y vende electrónica reacondicionada con análisis de ecodiseño, normativa ambiental y ciclo de vida completo.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><div class="num">−41%</div><div class="lbl">peso embalaje</div></div>
+      <div class="hero-stat"><div class="num">3×</div><div class="lbl">vida útil</div></div>
+      <div class="hero-stat"><div class="num">ODS 12</div><div class="lbl">Agenda 2030</div></div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-main" onclick="showTab('ficha')">Ver producto destacado</button>
+      <button class="btn-ghost" onclick="showTab('impacto')">Ver impacto ambiental →</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="main-product-card">
+      <span class="card-emoji">🎧</span>
+      <span class="card-badge">PRODUCTO DESTACADO</span>
+      <div class="card-name">Auriculares Bluetooth EcoBuds Pro</div>
+      <div class="eco-bar-wrap">
+        <span>Eco Score</span>
+        <div class="eco-bar"><div class="eco-fill"></div></div>
+        <span class="eco-score-val">78%</span>
+      </div>
+      <div class="card-tags">
+        <span class="card-tag">♻ Reciclable</span>
+        <span class="card-tag">🔋 Batería extraíble</span>
+        <span class="card-tag">📦 Sin plástico</span>
+      </div>
+      <div class="card-price-row">
+        <span class="card-price">24,99 €</span>
+        <span class="card-price-old">79 €</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TABS -->
+<div class="tabs-strip">
+  <button class="tab-btn active" onclick="showTab('ficha')" id="tb-ficha">🎧 Ficha del Producto</button>
+  <button class="tab-btn" onclick="showTab('normativa')" id="tb-normativa">📋 Normativa</button>
+  <button class="tab-btn" onclick="showTab('ciclo')" id="tb-ciclo">🔄 Ciclo de Vida</button>
+  <button class="tab-btn" onclick="showTab('eco')" id="tb-eco">🌿 Ecodiseño</button>
+  <button class="tab-btn" onclick="showTab('impacto')" id="tb-impacto">📊 Impacto</button>
+</div>
+
+<!-- PANEL: FICHA -->
+<div class="panel active" id="panel-ficha">
+  <div class="panel-header">
+    <div class="panel-tag">🎧 Producto Principal</div>
+    <div class="panel-title">Auriculares Inalámbricos Bluetooth</div>
+    <div class="panel-sub">Producto reacondicionado con ecodiseño completo · Valencia, ES</div>
+  </div>
+  <div class="ficha-grid">
+    <div class="ficha-imgs">
+      <div class="ficha-main-img">🎧</div>
+      <div class="ficha-thumbs">
+        <div class="thumb active">🎧</div>
+        <div class="thumb">📦</div>
+        <div class="thumb">🔋</div>
+        <div class="thumb">♻️</div>
+      </div>
+      <div class="ficha-seller">
+        <div class="seller-av">EB</div>
+        <div>
+          <div class="seller-name">EcoBuds Store</div>
+          <div class="seller-stars">⭐ 4.9 · 128 ventas · Valencia, ES</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="ficha-price-row">
+        <span class="ficha-price">24,99 €</span>
+        <span class="ficha-old">79,00 €</span>
+      </div>
+      <div class="ficha-verified">♻ PRODUCTO CIRCULAR VERIFICADO</div>
+      <div class="ficha-badges">
+        <span class="badge badge-green">Como nuevo ✓</span>
+        <span class="badge badge-amber">Batería extraíble ✓</span>
+        <span class="badge badge-blue">Embalaje reciclado ✓</span>
+      </div>
+      <div class="ficha-name">EcoBuds Pro — Bluetooth 5.3 Reacondicionados</div>
+      <div class="ficha-desc">Auriculares reacondicionados con carcasa de plástico reciclado, batería reemplazable por el usuario y embalaje de cartón 100% reciclado. Diseñados para durar, reparar y reciclar.</div>
+      <div class="info-blocks">
+        <div class="info-block">
+          <div class="info-block-title">⚡ Material</div>
+          <div class="info-block-text">70% plástico reciclado · Componentes homogéneos · Sin metales pesados (RoHS)</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-title">🔋 Batería</div>
+          <div class="info-block-text">Extraíble por el usuario · 8h autonomía · Recargable USB-C</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-title">📦 Embalaje</div>
+          <div class="info-block-text">Cartón reciclado · Reutilizable como estuche · Sin plástico de un solo uso</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-title">♻ Fin de vida</div>
+          <div class="info-block-text">Manual de desmontaje incluido · Punto RAEE indicado · QR al reciclaje</div>
+        </div>
+      </div>
+      <div class="ficha-cta">
+        <button class="btn-buy">🛒 Comprar ahora</button>
+        <button class="btn-fav">♡ Guardar</button>
+        <button class="btn-ghost" style="font-size:.8rem;padding:.5rem .9rem;" onclick="showTab('ciclo')">Ver ciclo de vida →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Otros productos -->
+  <div class="other-section">
+    <div class="other-title">Más productos en el portal circular</div>
+    <div class="other-grid">
+      <div class="other-card">
+        <div class="other-img">📱</div>
+        <div class="other-body">
+          <div class="other-name">Smartphone Reacondicionado</div>
+          <div><span class="other-price">89 €</span> <span class="other-old">320 €</span></div>
+          <div class="other-eco">♻ Eco Score 72% · Batería nueva</div>
+        </div>
+      </div>
+      <div class="other-card">
+        <div class="other-img">💻</div>
+        <div class="other-body">
+          <div class="other-name">Portátil Segunda Vida</div>
+          <div><span class="other-price">249 €</span> <span class="other-old">799 €</span></div>
+          <div class="other-eco">♻ Eco Score 68% · SSD reciclado</div>
+        </div>
+      </div>
+      <div class="other-card">
+        <div class="other-img">⌨️</div>
+        <div class="other-body">
+          <div class="other-name">Teclado Mecánico Circular</div>
+          <div><span class="other-price">35 €</span> <span class="other-old">110 €</span></div>
+          <div class="other-eco">♻ Eco Score 81% · Sin plástico</div>
+        </div>
+      </div>
+      <div class="other-card">
+        <div class="other-img">🖱️</div>
+        <div class="other-body">
+          <div class="other-name">Ratón Inalámbrico Eco</div>
+          <div><span class="other-price">12 €</span> <span class="other-old">45 €</span></div>
+          <div class="other-eco">♻ Eco Score 75% · Embalaje mínimo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL: NORMATIVA -->
+<div class="panel" id="panel-normativa">
+  <div class="panel-header">
+    <div class="panel-tag">📋 Marco Legal</div>
+    <div class="panel-title">Normativa ambiental implicada</div>
+    <div class="panel-sub">Regulaciones europeas que afectan a los auriculares inalámbricos Bluetooth.</div>
+  </div>
+  <div class="norm-grid">
+    <div class="norm-card">
+      <span class="norm-icon">⚡</span>
+      <div class="norm-title">Directiva RAEE</div>
+      <div class="norm-text">Obliga a que los electrónicos se recojan y reciclen de forma separada al final de su vida útil. Los auriculares deben llevar el símbolo de contenedor tachado.</div>
+    </div>
+    <div class="norm-card">
+      <span class="norm-icon">🔋</span>
+      <div class="norm-title">Reglamento de Baterías UE</div>
+      <div class="norm-text">Regula las sustancias peligrosas y obliga a que las baterías sean extraíbles por el usuario. Desde 2027 es obligatorio en dispositivos nuevos comercializados en la UE.</div>
+    </div>
+    <div class="norm-card">
+      <span class="norm-icon">🌍</span>
+      <div class="norm-title">ODS 12 — Agenda 2030</div>
+      <div class="norm-text">Producción y consumo responsables. Promueve reducir residuos, reutilizar materiales y alargar la vida útil de los productos tecnológicos de consumo.</div>
+    </div>
+    <div class="norm-card">
+      <span class="norm-icon">📦</span>
+      <div class="norm-title">Normativa de Embalajes UE</div>
+      <div class="norm-text">Exige embalajes reciclables y reutilizables, limitando los residuos plásticos. Desde 2025 se refuerzan los porcentajes mínimos de contenido reciclado por material.</div>
+    </div>
+    <div class="norm-card" style="border-left-color:var(--gold)">
+      <span class="norm-icon">🏭</span>
+      <div class="norm-title">Norma RoHS</div>
+      <div class="norm-text">Restricción de sustancias peligrosas en equipos eléctricos. Limita plomo, mercurio, cadmio y otros metales pesados. Obligatoria en toda la UE.</div>
+    </div>
+    <div class="norm-card" style="border-left-color:var(--gold)">
+      <span class="norm-icon">🌱</span>
+      <div class="norm-title">Pacto Verde Europeo</div>
+      <div class="norm-text">Marco estratégico de la UE para lograr la neutralidad climática en 2050. Incluye el Plan de Acción de Economía Circular y la directiva de ecodiseño.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL: CICLO -->
+<div class="panel" id="panel-ciclo">
+  <div class="panel-header">
+    <div class="panel-tag">🔄 Economía Circular</div>
+    <div class="panel-title">Pasos hacia la economía circular</div>
+    <div class="panel-sub">Cómo transformar un auricular convencional en un producto verdaderamente circular aplicando el ecodiseño.</div>
+  </div>
+  <div class="ciclo-steps">
+    <div class="ciclo-step">
+      <div class="step-n">1</div>
+      <div class="step-body">
+        <div class="step-title">Identificar el ciclo de vida actual</div>
+        <div class="step-desc">Extracción de plásticos petrolíferos y metales raros · Fabricación intensiva en energía · Embalaje excesivo · Baterías no reemplazables · Fin de vida: residuo electrónico difícil de reciclar.</div>
+        <div class="step-pills"><span class="step-pill">Extracción</span><span class="step-pill">Fabricación</span><span class="step-pill">Distribución</span><span class="step-pill">Uso</span><span class="step-pill">Fin de vida</span></div>
+      </div>
+    </div>
+    <div class="ciclo-step">
+      <div class="step-n">2</div>
+      <div class="step-body">
+        <div class="step-title">Aplicar ecodiseño desde el origen</div>
+        <div class="step-desc">Plásticos reciclados · Materiales homogéneos · Batería extraíble por el usuario · Tornillos accesibles · Iconos de reciclaje impresos · Cumplimiento RoHS.</div>
+        <div class="step-pills"><span class="step-pill">Plástico reciclado</span><span class="step-pill">Batería extraíble</span><span class="step-pill">Tornillos accesibles</span><span class="step-pill">Iconos reciclaje</span></div>
+      </div>
+    </div>
+    <div class="ciclo-step">
+      <div class="step-n">3</div>
+      <div class="step-body">
+        <div class="step-title">Optimizar el embalaje</div>
+        <div class="step-desc">Cartón reciclado en lugar de plástico · Tamaño ajustado al producto · Diseñado para reutilizarse como estuche · Instrucciones de reciclaje visibles en la caja.</div>
+        <div class="step-pills"><span class="step-pill">Cartón reciclado</span><span class="step-pill">Sin huecos</span><span class="step-pill">Estuche reutilizable</span><span class="step-pill">Guía de reciclaje</span></div>
+      </div>
+    </div>
+    <div class="ciclo-step">
+      <div class="step-n">4</div>
+      <div class="step-body">
+        <div class="step-title">Logística circular</div>
+        <div class="step-desc">Recogida del producto usado al entregar el nuevo · Reacondicionamiento de componentes · Servicio de reparación en lugar de sustitución · Vehículos eléctricos en el reparto.</div>
+        <div class="step-pills"><span class="step-pill">Recogida en reparto</span><span class="step-pill">Reacondicionamiento</span><span class="step-pill">Reparación</span><span class="step-pill">Vehículos eléctricos</span></div>
+      </div>
+    </div>
+    <div class="ciclo-step">
+      <div class="step-n">5</div>
+      <div class="step-body">
+        <div class="step-title">Fin de vida planificado</div>
+        <div class="step-desc">Manual de desmontaje incluido · Punto RAEE señalizado · QR al gestor de reciclaje más cercano · Materiales separables para facilitar el trabajo en planta de reciclaje.</div>
+        <div class="step-pills"><span class="step-pill">Manual desmontaje</span><span class="step-pill">Punto RAEE</span><span class="step-pill">Código QR</span><span class="step-pill">Separación materiales</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL: ECODISEÑO -->
+<div class="panel" id="panel-eco">
+  <div class="panel-header">
+    <div class="panel-tag">🌿 Diseño Sostenible</div>
+    <div class="panel-title">Ecodiseño aplicado al producto</div>
+    <div class="panel-sub">Seis principios del ecodiseño aplicados a los auriculares para minimizar su impacto en cada fase del ciclo de vida.</div>
+  </div>
+  <div class="eco-grid">
+    <div class="eco-card">
+      <span class="eco-icon">♻️</span>
+      <div class="eco-title">Reducción de recursos</div>
+      <div class="eco-text">Carcasa con menos plástico y componentes de un solo tipo de material. Facilita el reciclaje y reduce la extracción de materias primas vírgenes.</div>
+    </div>
+    <div class="eco-card">
+      <span class="eco-icon">🔧</span>
+      <div class="eco-title">Fácil desmontaje</div>
+      <div class="eco-text">Tornillos visibles y accesibles. Piezas modulares intercambiables sin herramientas especiales. Manual de desmontaje incluido en la caja.</div>
+    </div>
+    <div class="eco-card">
+      <span class="eco-icon">🔋</span>
+      <div class="eco-title">Batería reemplazable</div>
+      <div class="eco-text">Principal causa de desecho prematuro. Con batería extraíble el usuario puede sustituirla sin servicio técnico, triplicando la vida útil del producto.</div>
+    </div>
+    <div class="eco-card">
+      <span class="eco-icon">⚡</span>
+      <div class="eco-title">Bajo consumo</div>
+      <div class="eco-text">Chipsets certificados de bajo consumo energético. Reducción de emisiones generadas durante el uso del producto a lo largo de toda su vida útil.</div>
+    </div>
+    <div class="eco-card">
+      <span class="eco-icon">🏷️</span>
+      <div class="eco-title">Etiquetado claro</div>
+      <div class="eco-text">Iconos normalizados para identificar materiales. Código QR con guía de desmontaje y mapa de puntos de recogida más cercanos al usuario.</div>
+    </div>
+    <div class="eco-card">
+      <span class="eco-icon">🌿</span>
+      <div class="eco-title">Materiales sostenibles</div>
+      <div class="eco-text">70% de la carcasa en plástico reciclado. Sin materiales mixtos difíciles de separar. Cumplimiento estricto de la norma RoHS en todos los componentes.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL: IMPACTO -->
+<div class="panel" id="panel-impacto">
+  <div class="panel-header">
+    <div class="panel-tag">📊 Resultados</div>
+    <div class="panel-title">Minimización del impacto ambiental</div>
+    <div class="panel-sub">Factores y datos concretos del impacto conseguido aplicando economía circular y ecodiseño a este producto.</div>
+  </div>
+  <div class="impact-nums">
+    <div class="impact-num-card">
+      <div class="impact-num">−40%</div>
+      <div class="impact-lbl">Plástico virgen respecto al diseño original</div>
+    </div>
+    <div class="impact-num-card">
+      <div class="impact-num">3×</div>
+      <div class="impact-lbl">Mayor vida útil con batería reemplazable</div>
+    </div>
+    <div class="impact-num-card">
+      <div class="impact-num">−41%</div>
+      <div class="impact-lbl">Reducción del peso del embalaje en envíos</div>
+    </div>
+  </div>
+  <div class="impact-rows">
+    <div class="impact-row">
+      <span class="impact-row-icon">♻️</span>
+      <div>
+        <div class="impact-row-title">Menor consumo de recursos</div>
+        <div class="impact-row-text">Materiales reciclados reducen la extracción de recursos vírgenes y disminuyen la cantidad de residuos al final del ciclo de vida.</div>
+      </div>
+    </div>
+    <div class="impact-row">
+      <span class="impact-row-icon">🏗️</span>
+      <div>
+        <div class="impact-row-title">Mejor reciclabilidad</div>
+        <div class="impact-row-text">Materiales homogéneos facilitan la separación en planta de reciclaje, imposible cuando los materiales están mezclados o adheridos entre sí.</div>
+      </div>
+    </div>
+    <div class="impact-row">
+      <span class="impact-row-icon">🔌</span>
+      <div>
+        <div class="impact-row-title">Menos residuos electrónicos</div>
+        <div class="impact-row-text">La batería reemplazable evita desechar todo el producto cuando esta se agota, principal causa de generación prematura de residuos RAEE.</div>
+      </div>
+    </div>
+    <div class="impact-row">
+      <span class="impact-row-icon">🚐</span>
+      <div>
+        <div class="impact-row-title">Menos emisiones en transporte</div>
+        <div class="impact-row-text">Embalajes más ligeros y compactos generan menos emisiones por envío. Con vehículos eléctricos en el reparto, la huella de carbono se reduce notablemente.</div>
+      </div>
+    </div>
+  </div>
+  <div class="ods-row">
+    <span class="ods-badge">ODS 6 · Agua limpia</span>
+    <span class="ods-badge">ODS 7 · Energía limpia</span>
+    <span class="ods-badge">ODS 11 · Ciudades sostenibles</span>
+    <span class="ods-badge">ODS 12 · Consumo responsable</span>
+    <span class="ods-badge">ODS 13 · Acción climática</span>
+    <span class="ods-badge">ODS 17 · Alianzas</span>
+  </div>
+</div>
+
+<!-- ODS STRIP -->
+<div class="ods-strip">
+  <span style="font-family:'Syne',sans-serif;font-weight:700;color:rgba(255,255,255,.5);font-size:.7rem;letter-spacing:.08em;">ALINEADO CON</span>
+  <span class="ods-chip">♻ ODS 12 Consumo Responsable</span>
+  <span class="ods-chip">🌡 ODS 13 Acción Climática</span>
+  <span class="ods-chip">🏙 ODS 11 Ciudades Sostenibles</span>
+  <span class="ods-chip">🤝 ODS 17 Alianzas</span>
+</div>
+
+<footer>
+  <strong>EcoBuds — Portal de Economía Circular</strong> · Selene Múñoz · Raúl Talbi · Álvaro Estrany · Valencia, 2025–2026
+</footer>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tb-' + id)?.classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('nl-' + id)?.classList.add('active');
+  document.querySelector('.tabs-strip').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.querySelectorAll('.thumb').forEach(t => {
+  t.addEventListener('click', function() {
+    document.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
